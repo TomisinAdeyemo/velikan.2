@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./Icon 1.png" />
+    <title>Velikan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="global-glow-container">
+    <div class="blob-global"></div>
+    <div class="blob-global-secondary"></div>
+</div>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="./logo 3 v2.png" alt="Logo">
+    </div>
+    
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav class="nav-container" id="nav-menu">
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#" class="btn-start">Start a Project</a></li>
+</div>
+        </ul>
+    </nav>
+</header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="reveal-text">Under Construction,<br>On Purpose.</h1>
+            <p class="hero-subtitle reveal-text">Where Standards Are the Baseline.</p>
+        </div>
+
+        <div class="hero-footer">
+            <p class="agency-info">
+                Branding & Marketing agency based in Abuja. We create visual identities that truly reflect who you are.
+            </p>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+ <script>
+const texts = document.querySelectorAll(".massive-text");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.3
+});
+
+texts.forEach(text => observer.observe(text));
+</script>
+</body>
+</html>

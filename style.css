@@ -1,0 +1,1390 @@
+@import url('https://fonts.cdnfonts.com/css/satoshi');
+/* --- 1. Global Resets & Typography --- */
+
+:root {
+    /* Permanent Dark Mode Colors */
+    --bg-color: #0b0b0b;
+    --text-color: #ffffff;
+    --nav-bg: rgba(11, 11, 11, 0.8);
+    --border-color: #222222;
+    --accent-red: #ff0000;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* You can now delete the [data-theme="dark"] block entirely */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Using a clean, modern sans-serif stack */
+    font-family: 'Satoshi', sans-serif;
+    
+}
+
+body {
+    background-color: #ffffff;
+    color: #000;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* --- 2. Navbar Layout --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* This keeps nav links centered even if the logo is tall */
+    padding: 20px 80px;  /* Reduced vertical padding to compensate for larger logo */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease; /* Smooth transition if you change sizes later */
+}
+
+.logo img {
+    height: 35px; /* Increase this to your desired size */
+    width: auto;   /* Maintains aspect ratio */
+    display: block;
+}
+
+/* --- 3. Desktop Navigation & Hovers --- */
+.nav-container {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    align-items: center;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+/* Hover Underline Animation */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1.5px;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.nav-links li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* "Start a Project" Button Style */
+.btn-start {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-start::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background-color: #000;
+    border-radius: 50%;
+    display: inline-block;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-start:hover::before {
+    transform: scale(1.3);
+    background-color: #444;
+}
+
+/* --- 4. Hamburger Menu (Hidden on Desktop) --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1100;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 2px;
+    background-color: #000;
+    transition: all 0.3s ease;
+}
+
+/* --- 5. Hero Section --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 80px;
+    padding-top: 100px;
+    position: relative;
+    background: transparent !important;
+}
+
+.hero-content h1 {
+    font-size: clamp(3rem, 8vw, 6rem); /* Responsive font sizing */
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em; /* Tight kerning per design */
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-style: italic;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+/* --- 6. Hero Footer & Scroll Line --- */
+.hero-footer {
+    position: absolute;
+    bottom: 80px;
+    right: 80px;
+    text-align: right;
+    max-width: 320px;
+}
+
+.agency-info {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.scroll-line {
+    width: 45vw; /* Line extends from right */
+    height: 1px;
+    background-color: #000;
+    position: absolute;
+    right: -80px; 
+    bottom: -10px;
+}
+
+/* --- 7. Reveal Animations --- */
+.reveal-text {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-text.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 8. Responsive Media Queries --- */
+@media (max-width: 1024px) {
+    .navbar { padding: 30px 40px; }
+    .hero { padding: 0 40px; }
+    .hero-footer { right: 40px; }
+    .scroll-line { right: -40px; }
+}
+
+@media (max-width: 768px) {
+    /* Mobile Nav Toggle */
+    .hamburger { display: flex; }
+
+    .nav-container {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background-color: #ffffff;
+        flex-direction: column;
+        justify-content: center;
+        transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .nav-container.active {
+        right: 0;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .nav-links li a {
+        font-size: 2rem;
+    }
+
+    /* Hamburger to X Animation */
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { transform: translateY(-0px) rotate(-45deg); }
+
+    .hero {
+    margin-top: 0px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+    .hero-content {
+      margin-top: 180px;
+    }
+    /* Hero adjustments for mobile */
+    .hero-content h1 {
+        margin-top: -100px;
+    }
+
+    .hero-footer {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin-top: 60px;
+        text-align: left;
+        max-width: 100%;
+    }
+
+    .scroll-line {
+        width: 100%;
+        left: 0;
+        right: auto;
+    }
+}
+
+/* --- About Section Styles --- */
+.about {
+    padding: 120px 80px;
+    background-color: #fff;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    background: transparent !important;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Split layout */
+    gap: 60px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+/* Red Accent dot */
+.section-tag {
+    color: #ff0000; /* Vibrant red from your design */
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.red-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff0000;
+    border-radius: 50%;
+}
+
+.about-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+/* Right Column Styling */
+.about-body {
+    padding-top: 100px; /* Offset to align with the bottom of the title */
+}
+
+.about-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #000;
+    margin-bottom: 30px;
+    max-width: 400px;
+}
+
+.discover-link {
+    color: #ff0000;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.3s ease;
+}
+
+.discover-link:hover {
+    gap: 15px; /* Subtle arrow movement on hover */
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 992px) {
+    .about-container {
+        grid-template-columns: 1fr; /* Stack columns */
+        gap: 40px;
+    }
+    
+    .about-body {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .about {
+        padding: 80px 30px;
+    }
+    
+    .section-tag {
+        font-size: 1.4rem;
+    }
+}
+
+/* --- Services Section Styles --- */
+.services {
+    padding: 100px 80px 150px 80px;
+    background: transparent !important;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Matching the About section ratio */
+    gap: 60px;
+}
+
+.services-grid {
+    display: flex;
+    gap: 100px; /* Space between the two service lists */
+}
+
+.service-category {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.service-col ul {
+    list-style: none;
+}
+
+.service-col ul li {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 400;
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor: default;
+}
+
+/* Subtle interaction for the list items */
+.service-col ul li:hover {
+    color: #ff0000;
+    transform: translateX(5px);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 1024px) {
+    .services-grid {
+        gap: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .services {
+        padding: 60px 30px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr; /* Stack title above list */
+        gap: 40px;
+    }
+
+    .services-grid {
+        flex-direction: column; /* Stack Foundation and Identity */
+        gap: 40px;
+    }
+
+    .service-category {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    .service-col ul li {
+        font-size: 1.1rem;
+    }
+}
+
+/* --- Projects Section --- */
+.projects {
+    padding: 100px 80px;
+    background-color: #fff;
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 80px;
+}
+
+.projects-intro {
+    max-width: 400px;
+    text-align: right;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: #000;
+}
+
+/* Grid Layout */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columns for desktop */
+    column-gap: 40px;
+    row-gap: 80px;
+}
+
+/* Image Hover & Dimming Effect */
+.project-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #000; /* Background for dimming effect */
+    cursor: pointer;
+}
+
+.project-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0); /* Start transparent */
+    transition: background 0.4s ease;
+    pointer-events: none;
+}
+
+/* Hover States */
+.project-image-wrapper:hover img {
+    transform: scale(1.05);
+    opacity: 0.7; /* Dims the image */
+}
+
+.project-image-wrapper:hover .image-overlay {
+    background: rgba(0, 0, 0, 0.2); /* Adds extra depth */
+}
+
+/* Tags over image */
+.project-tags {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.project-tags span {
+    background: #fff;
+    color: #000;
+    padding: 6px 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 2px;
+}
+
+/* Text Content */
+.project-info h4 {
+    font-size: 1.8rem;
+    margin: 25px 0 10px 0;
+    font-weight: 600;
+}
+
+.project-info p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+    max-width: 90%;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+    .projects { padding: 80px 40px; }
+    .projects-header { flex-direction: column; gap: 20px; }
+    .projects-intro { text-align: left; max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .projects { padding: 60px 20px; }
+    .projects-grid {
+        grid-template-columns: 1fr; /* Stack to 1 column on mobile */
+        row-gap: 50px;
+    }
+    .project-info h4 { font-size: 1.5rem; }
+}
+
+/* --- FAQ Section --- */
+.faqs {
+    padding: 120px 80px;
+    background-color: #fff;
+}
+
+.faq-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Asymmetrical split */
+    gap: 40px;
+}
+
+.faq-main-title {
+    font-size: 2.5rem;
+    font-weight: 500;
+}
+
+.faq-list {
+    border-top: 1px solid #e0e0e0;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.faq-question {
+    padding: 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.8rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+    color: #333;
+}
+
+.faq-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.4s ease;
+}
+
+/* Hidden by default */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+}
+
+.faq-answer p {
+    padding-bottom: 30px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+    max-width: 600px;
+}
+
+/* Active State Styles */
+.faq-item.active .faq-answer {
+    max-height: 500px; /* Large enough to fit content */
+    transition: max-height 0.5s ease-in-out;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg); /* Optional: turns + into x or use '-' logic */
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .faq-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .faqs { padding: 80px 30px; }
+    .faq-question { font-size: 1.3rem; padding: 20px 0; }
+}
+
+/* --- CTA Section --- */
+.cta-section {
+    padding: 100px 80px;
+    background-color: #fff;
+}
+
+.cta-container {
+    background: linear-gradient(135deg, #fff7ad 0%, #ffa94d 30%, #ff4d4d 70%, #ff0000 100%);
+    background-size: 200% 200%;
+    padding: 120px 40px;
+    text-align: center;
+    border-radius: 4px; /* Subtle rounding to match your image */
+    transition: background-position 0.6s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* Moving gradient effect on hover */
+.cta-container:hover {
+    background-position: right center;
+}
+
+.cta-title {
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.cta-button {
+    background-color: #fff;
+    color: #000;
+    text-decoration: none;
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .cta-section {
+        padding: 60px 20px;
+    }
+    
+    .cta-container {
+        padding: 80px 20px;
+    }
+
+    .cta-button {
+        width: 100%;
+        max-width: 280px;
+        padding: 15px 0;
+    }
+}
+
+
+/* --- Footer Section --- */
+.site-footer {
+    padding: 100px 80px 40px 80px;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 80px;
+}
+
+.footer-logo img {
+    height: 120px; /* Larger logo presence in footer */
+    width: auto;
+}
+
+.footer-links-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px;
+}
+
+.footer-col h4 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #888;
+    margin-bottom: 25px;
+    text-transform: capitalize;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #000;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    opacity: 0.6;
+}
+
+/* --- Footer Bottom --- */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.copyright {
+    font-size: 0.95rem;
+    color: #000;
+}
+
+.social-links {
+    display: flex;
+    gap: 30px;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #ff0000; /* Subtle red accent on social hover */
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 1024px) {
+    .footer-links-container { gap: 40px; }
+}
+
+@media (max-width: 768px) {
+    .site-footer { padding: 60px 30px 30px 30px; }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 60px;
+    }
+
+   .footer-links-container {
+        display: flex; /* Switch to Flex for easier horizontal control */
+        flex-direction: row; /* Force items to stay in a single row */
+        justify-content: space-between; /* Space them out evenly */
+        align-items: flex-start;
+        gap: 20px; /* Adjust gap so they don't overlap on small screens */
+        margin-top: 40px;
+    }
+
+    .footer-col {
+        flex: 1; /* Ensures each column takes up equal space */
+    }
+
+    .footer-col h4 {
+        font-size: 0.75rem; /* Slightly smaller labels to fit width */
+        margin-bottom: 15px;
+    }
+
+    .footer-col ul li a {
+        font-size: 0.9rem; /* Scale down link text for narrow mobile widths */
+    }
+
+    .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 30px;
+    }
+}
+/* --- Global Background Layer --- */
+.gradient-bg {
+    position: fixed; /* Stays locked to the screen, not the document */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* Covers exactly one screen height */
+    z-index: -1;    /* Sits behind all content */
+    overflow: hidden;
+    background-color: #ffffff; /* The base white of your site */
+    pointer-events: none; /* Allows you to click buttons through the gradient */
+}
+
+.blob {
+    position: absolute;
+    width: 800px; /* Larger blobs for better coverage */
+    height: 800px;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.08) 0%, rgba(255, 0, 0, 0) 70%);
+    filter: blur(100px); /* Heavier blur for a "misty" look */
+    border-radius: 50%;
+    will-change: transform; /* Optimization for smooth Mac scrolling */
+}
+
+/* Specific Blobs with different speeds and paths */
+.blob-1 {
+    top: -100px;
+    left: -100px;
+    animation: move-1 25s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+    bottom: -150px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(255, 100, 0, 0.1) 0%, rgba(255, 0, 0, 0) 70%);
+    animation: move-2 30s infinite alternate ease-in-out;
+}
+
+/* Animation Keyframes */
+@keyframes move-1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40vw, 20vh) scale(1.2); }
+    100% { transform: translate(10vw, 60vh) scale(1); }
+}
+
+@keyframes move-2 {
+    0% { transform: translate(0, 0) scale(1.1); }
+    50% { transform: translate(-30vw, -40vh) scale(1); }
+    100% { transform: translate(-50vw, -10vh) scale(1.3); }
+}
+
+@media (max-width: 768px) {
+    .blob {
+        width: 300px;
+        height: 300px;
+        opacity: 0.5; /* Fade it out more on small screens */
+    }
+}
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --card-bg: rgba(0, 0, 0, 0.05);
+    --border-color: #eeeeee;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0b0b0b;
+    --text-color: #ffffff;
+    --nav-bg: rgba(11, 11, 11, 0.8);
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --border-color: #222222;
+}
+
+/* Apply variables to the body and sections */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.navbar { background-color: var(--nav-bg); }
+.nav-links a, .hero-content h1, .about-title { color: var(--text-color); }
+.faq-item, .site-footer { border-color: var(--border-color); }
+
+
+[data-theme="dark"] .toggle-track { background-color: #333; }
+[data-theme="dark"] .toggle-indicator { 
+    transform: translateX(20px); 
+    background-color: #fff;
+}
+
+/* --- Update ALL Sections to use the Variable --- */
+section, 
+.about, 
+.services, 
+.projects, 
+.faqs, 
+.cta-section, 
+footer {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* --- Specific Text Elements --- */
+.hero-content h1,
+.hero-subtitle,
+.about-title,
+.about-description,
+.service-category,
+.service-col ul li,
+.project-info h4,
+.project-info p,
+.faq-question,
+.faq-answer p,
+.footer-col,
+.project-intro,
+.p,
+.footer-col ul li a {
+    color: var(--text-color);
+}
+
+/* --- Adjusting the FAQ Borders for Dark Mode --- */
+.faq-list, 
+.faq-item, 
+.site-footer {
+    border-color: var(--border-color);
+}
+
+/* --- Dark Mode Specific Blob Glow (Optional but recommended) --- */
+[data-theme="dark"] .blob {
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.2) 0%, rgba(255, 0, 0, 0) 70%);
+    opacity: 0.6;
+}
+
+/* --- Updated Navbar for Dark Mode --- */
+.navbar {
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.4s ease;
+}
+
+/* Force links to use the variable */
+.nav-links li a {
+    color: var(--text-color) !important; 
+    transition: color 0.4s ease;
+}
+
+/* Animated Underline color update */
+.nav-links li a::after {
+    background-color: var(--text-color);
+}
+
+/* --- Start a Project Button Fix --- */
+.btn-start {
+    color: var(--text-color) !important;
+}
+
+.btn-start::before {
+    /* The dot next to the text */
+    background-color: var(--text-color);
+    transition: background-color 0.4s ease;
+}
+
+
+
+/* --- Hamburger Icon Fix --- */
+.hamburger span {
+    background-color: var(--text-color);
+}
+
+/* --- Hero Footer Elements --- */
+.agency-info {
+    color: var(--text-color);
+    transition: color 0.4s ease;
+}
+
+.scroll-line {
+    background-color: var(--text-color); /* The line is a background-color, not text color */
+    transition: background-color 0.4s ease;
+}
+
+/* --- Ensuring Hero Subtitle (Italic text) follows --- */
+.hero-subtitle {
+    color: var(--text-color);
+    opacity: 0.8; /* Keeps that slightly muted look from your design */
+    transition: color 0.4s ease;
+}
+
+/* --- Footer Dark Mode Sync --- */
+.site-footer {
+    border-top: 1px solid var(--border-color);
+    transition: border-color 0.4s ease;
+}
+
+/* Ensures the headers like 'Company', 'Resources' change */
+.footer-col h4 {
+    color: var(--text-color);
+    opacity: 0.5; /* Keeps them looking like labels */
+}
+
+/* Ensures all footer links (Home, About, etc.) change */
+.footer-col a {
+    color: var(--text-color) !important;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Social links and copyright text */
+.footer-bottom p, 
+.copyright, 
+.social-links a {
+    color: var(--text-color) !important;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+/* Hover state for social links in dark mode */
+.social-links a:hover {
+    color: var(--accent-red) !important;
+    opacity: 1;
+}
+
+/* --- Project Intro Fix --- */
+/* The text "We support brands in creating unique..." */
+.projects-intro {
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* DARK MODE LOGO FIX */
+[data-theme="dark"] .footer-logo {
+    /* This flips a black logo to white perfectly */
+    filter: invert(1) brightness(2);
+}
+
+/* --- Mobile Dark Mode Fix --- */
+[data-theme="dark"] .nav-container {
+    background-color: var(--bg-color) !important; /* Forces the slide-out menu to turn black */
+}
+
+[data-theme="dark"] .nav-container .nav-links li a {
+    color: var(--text-color) !important; /* Forces mobile links to turn white */
+}
+
+/* Fix for the hamburger icon lines */
+[data-theme="dark"] .hamburger span {
+    background-color: var(--text-color); /* Turns the 3 lines white */
+}
+
+/* Ensure the 'Start a Project' dot is white in mobile dark mode */
+[data-theme="dark"] .nav-container .btn-start::before {
+    background-color: var(--text-color);
+}
+
+html {
+    scroll-behavior: smooth;
+    /* This ensures that when you click a link, it glides down */
+}
+
+/* Offset for the fixed navbar */
+/* Because your navbar is fixed, it might cover the top of the section. 
+   This fix ensures the section starts below the navbar. */
+section {
+    scroll-margin-top: 100px; 
+}
+
+/* --- Services Glass Grid --- */
+.services-glass-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.service-card-glass {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03); /* Very subtle white tint */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 40px;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.service-card-glass:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Card Content --- */
+.card-number {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.card-title {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* --- Overlapping Circles Shape --- */
+.card-circles {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.circle-stroke {
+    width: 140px;
+    height: 140px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    backdrop-filter: blur(5px); /* Glass effect inside the stroke */
+}
+
+/* Overlap logic */
+.circle-stroke:last-child {
+    margin-left: -60px; /* Adjust this to match the overlap in the image */
+}
+
+/* --- Mobile Fix --- */
+@media (max-width: 768px) {
+    .services-glass-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-card-glass {
+        height: 280px;
+    }
+    .circle-stroke {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* --- Updated Footer Container --- */
+.site-footer {
+    position: relative;
+    padding: 100px 80px 0 80px; /* Remove bottom padding to let text sit on edge */
+    background-color: var(--bg-color);
+    overflow: hidden; /* Clips the large text */
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.footer-content-wrapper {
+    position: relative;
+    z-index: 2; /* Sits above the background text */
+    width: 100%;
+}
+
+/* --- The Background Big Text --- */
+.footer-bg-text {
+    position: absolute;
+    bottom: -20%; /* Partially hidden below the fold */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 25vw; /* Scales with screen width */
+    font-weight: 500;
+    color: rgba(255, 0, 0, 0.05); /* Very subtle red tint */
+    letter-spacing: 0.05em;
+    line-height: 0.8;
+    pointer-events: none; /* User can click through it */
+    user-select: none;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+[data-theme="dark"] .footer-bg-text {
+    color: rgba(255, 30, 0, 0.08); /* Glows slightly more in dark mode */
+}
+
+/* --- Layout Fixes --- */
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-label {
+    color: var(--accent-red); /* Matches the red headings in your image */
+    text-transform: capitalize;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.footer-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 100px; /* Space between copyright and social links */
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 60px 20px 0 20px;
+    }
+    
+    .footer-main {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .footer-links-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .footer-bg-text {
+        font-size: 35vw; /* Larger on mobile for impact */
+        bottom: -5%;
+    }
+
+    .footer-right {
+        text-align: left;
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+}
+
+/* --- Global Ambient Glow --- */
+.global-glow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1; /* Sits behind everything */
+    pointer-events: none;
+    background-color: #0b0b0b; /* The permanent dark base */
+    overflow: hidden;
+}
+
+.blob-global, .blob-global-secondary {
+    position: absolute;
+    width: 80vw;
+    height: 80vw;
+    border-radius: 50%;
+    filter: blur(120px);
+    will-change: transform;
+}
+
+/* Primary Red Blob - Top Left area */
+.blob-global {
+    top: -10%;
+    left: -10%;
+    /* Subtle red ember color */
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.07) 0%, transparent 70%);
+    animation: ambient-drift 30s infinite alternate ease-in-out;
+}
+
+/* Secondary Red Blob - Bottom Right area */
+.blob-global-secondary {
+    bottom: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(255, 30, 0, 0.05) 0%, transparent 70%);
+    animation: ambient-drift-reverse 35s infinite alternate ease-in-out;
+}
+
+/* Smooth drifting animations */
+@keyframes ambient-drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(15vw, 10vh) scale(1.1); }
+}
+
+@keyframes ambient-drift-reverse {
+    0% { transform: translate(0, 0) scale(1.1); }
+    100% { transform: translate(-15vw, -10vh) scale(1); }
+}
+
+
+
+/* --- Massive Marquee Section --- */
+.marquee-text-section {
+    padding: 120px 0; /* Slightly more breathing room */
+    overflow: hidden; 
+    background: transparent;
+    width: 100%;
+    min-height: 40vh; 
+}
+
+/* SECTION */
+.marquee-text-section {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Reduce height on mobile */
+@media (max-width: 768px) {
+    .marquee-text-section {
+        height: 40vh;
+    }
+      .line-2 {
+        margin-top: -2rem; /* remove overlap */
+    }
+}
+
+.marquee-wrapper {
+    width: 100%;
+}
+
+.reveal-mask {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* TEXT */
+.massive-text {
+    font-size: clamp(4rem, 12vw, 14rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(.77,0,.18,1),
+                opacity 1s ease;
+}
+
+/* Start positions (overflowed but still visible inside mask) */
+.slide-right {
+    transform: translateX(-40%);
+}
+
+.slide-left {
+    transform: translateX(40%);
+}
+
+.massive-text.active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Slight overlap */
+.line-2 {
+    margin-top: -1.5rem;
+}
+
+/* Better mobile scaling */
+@media (max-width: 600px) {
+    .massive-text {
+        font-size: clamp(2.5rem, 14vw, 6rem);
+        white-space: nowrap;
+    }
+        .line-2 {
+        margin-top: -.3rem; /* remove overlap */
+        color: #ff0000;
+    }
+  }
